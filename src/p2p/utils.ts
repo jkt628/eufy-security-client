@@ -624,7 +624,7 @@ export const eufyKDF = (key: Buffer): Buffer => {
   const steps = Math.ceil(digest_length / hash_length);
   const buffer = Buffer.alloc(hash_length * steps);
 
-  let tmpBuffer = staticBuffer;
+  let tmpBuffer: Buffer = staticBuffer;
   for (let step = 0; step < steps; ++step) {
     tmpBuffer = createHmac("sha256", key).update(tmpBuffer).digest();
     const digest = createHmac("sha256", key)
